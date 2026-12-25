@@ -32,8 +32,53 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="/obsidian-theme.css">
+  <script>
+    // 暗色模式管理
+    function initTheme() {
+      const saved = localStorage.getItem('docsify-theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (systemPrefersDark ? 'dark' : 'light');
+      
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+    
+    function toggleTheme() {
+      const current = localStorage.getItem('docsify-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('docsify-theme', next);
+      
+      if (next === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
+    
+    // 初始化
+    initTheme();
+    
+    // 添加切换按钮
+    const btn = document.createElement('button');
+    btn.id = 'theme-toggle';
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.162a.75.75 0 00-1.04-.132l-.883-.883a.75.75 0 00-1.04.132l-.883.883a.75.75 0 00.132 1.04l.883.883a.75.75 0 001.04-.132l.883-.883a.75.75 0 00.132-1.04zM21 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM-3.894 6.162a.75.75 0 00-1.04.132l-.883.883a.75.75 0 00.132 1.04l.883.883a.75.75 0 001.04-.132l.883-.883a.75.75 0 00.132-1.04l-.883-.883zM3.758 16.236a.75.75 0 00-1.04.132l-.883.883a.75.75 0 00.132 1.04l.883.883a.75.75 0 001.04-.132l.883-.883a.75.75 0 00.132-1.04l-.883-.883z"/></svg>';
+    btn.onclick = toggleTheme;
+    document.body.appendChild(btn);
+    
+    // 监听系统主题变化
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem('docsify-theme')) {
+        initTheme();
+      }
+    });
+  </script>
 </head>
 <body>
   <div id="app"></div>
 </body>
 </html>
+
